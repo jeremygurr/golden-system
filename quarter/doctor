@@ -111,6 +111,7 @@ begin_function
   docker_network_create_if_missing || fail
 
   mkdir -p /tmp/harness || fail
+  chown -R util /tmp/harness || fail
 
   name=harness \
     volumes="
