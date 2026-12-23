@@ -49,7 +49,7 @@ begin_function
 
   pushd $simple_path || fail
   clean=$clean_image \
-  build_docker_util_image || fail
+  build_docker_util_deb_image || fail
   popd
 
   image=harness \

@@ -1,4 +1,4 @@
-FROM util
+FROM util-deb
 
 ARG DOCKER=podman
 ARG NO_PROXY=
