@@ -44,7 +44,7 @@ begin_function
 
   mkdir -p /repo /work /data || fail
 
-  packages=podman install_if_missing || fail
+  packages='podman fuse-overlayfs' install_if_missing || fail
   export DOCKER=podman
 
   pushd $simple_path || fail
@@ -129,6 +129,9 @@ begin_function
       HERDR_SOCKET_PATH=/work/herdr.sock
       PROMPT_NAME=quarter
       ' \
+    device=/dev/fuse \
+    security_opts='label=disable' \
+    userns='keep-id' \
     image=harness \
     background=t \
     network=main \
