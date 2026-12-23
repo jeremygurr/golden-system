@@ -48,14 +48,14 @@ main() {
     $COMMAND
   else
     export PI_WEB_DATA_DIR="${PI_WEB_DATA_DIR:-/data/pi-web}"
-    export PI_WEB_SESSIOND_SOCKET="${PI_WEB_SESSIOND_SOCKET:-$PI_WEB_DATA_DIR/sessiond.sock}"
+    export PI_WEB_SESSIOND_SOCKET="${PI_WEB_SESSIOND_SOCKET:-/tmp/sessiond.sock}"
     export PI_WEB_HOST="${PI_WEB_HOST:-0.0.0.0}"
     export PI_WEB_PORT="${PI_WEB_PORT:-8504}"
 
     mkdir -p "$PI_WEB_DATA_DIR" || return 1
 
     # Clean up stale socket on restart
-    rm -f "$PI_WEB_SESSIOND_SOCKET"
+    rm -f "$PI_WEB_SESSIOND_SOCKET" 2>/dev/null
 
     # Start session daemon in background
     pi-web-sessiond &
