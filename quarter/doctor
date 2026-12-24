@@ -112,6 +112,7 @@ begin_function
 
   mkdir -p /tmp/harness || fail
   chown -R util /tmp/harness || fail
+  chmod -R 1777 /tmp/harness || fail
 
   name=harness \
     volumes="
