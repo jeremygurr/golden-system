@@ -133,6 +133,7 @@ begin_function
     device=/dev/fuse \
     security_opts='label=disable' \
     userns='keep-id' \
+    user=util \
     image=harness \
     background=t \
     network=main \
