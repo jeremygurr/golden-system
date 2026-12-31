@@ -3,22 +3,22 @@
 source /home/bin/c2
 
 main() {
-  local update=${update:-f} clean=${clean:-f}
+  local update=${update:-f} clean=${clean:-f} HOME=${HOME:-/home}
 
   set -u
 
-  if [[ ! -f ~/.ssh/id_rsa ]]; then
-    if [[ ! -d ~/.ssh ]]; then
-      mkdir ~/.ssh
+  if [[ ! -f $HOME/.ssh/id_rsa ]]; then
+    if [[ ! -d $HOME/.ssh ]]; then
+      mkdir $HOME/.ssh
     fi
-    ssh-keygen -mPEM -f ~/.ssh/id_rsa -N "" 
+    ssh-keygen -mPEM -f $HOME/.ssh/id_rsa -N "" 
   fi
 
   if [[ ${PROMPT_NAME:-} ]]; then
-    echo "$PROMPT_NAME" >~/prompt_name
+    echo "$PROMPT_NAME" >$HOME/prompt_name
   fi
 
-  source ~/.bashrc
+  source /home/.bashrc
 
   repo_path=/repo/sorcery-skills \
   repo=https://github.com/jeremygurr/sorcery-skills.git \
@@ -40,7 +40,7 @@ main() {
 
   if [[ ! -f /home/.git-credentials && "$GITHUB_TOKEN" && "$GITHUB_USER" ]]; then
     git config --global credential.helper store || return 1
-    echo "https://$GITHUB_USER:$GITHUB_TOKEN" >~/.git-credentials || return 1
+    echo "https://$GITHUB_USER:$GITHUB_TOKEN" >$HOME/.git-credentials || return 1
   fi
 
   if [[ "${COMMAND:-}" ]]; then
