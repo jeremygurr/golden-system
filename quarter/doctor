@@ -22,6 +22,7 @@ local \
   update=${update:-f} \
   clean_image=${clean_image:-f} \
   clean_home=${clean_home:-f} \
+  debug_container=${debug_container:-f} \
 
 begin_function
 
@@ -109,7 +110,6 @@ $endif
     read -p "OPENROUTER_API_KEY=" -rs OPENROUTER_API_KEY && {
       echo '************'
       echo "export OPENROUTER_API_KEY='$OPENROUTER_API_KEY'" >>/home/util/.bashrc || fail
-      export OPENROUTER_API_KEY='$OPENROUTER_API_KEY'
     }
   fi
 
@@ -118,8 +118,7 @@ $endif
       echo '************'
       echo "export GITHUB_TOKEN='$GITHUB_TOKEN'" >>/home/util/.bashrc || fail
       echo "export GITHUB_USER=divcity" >>/home/util/.bashrc || fail
-      export GITHUB_TOKEN='$GITHUB_TOKEN'
-      export GITHUB_USER='$GITHUB_USER'
+      chmod 600 /home/util/.bashrc || fail
     }
   fi
 
@@ -140,12 +139,6 @@ $endif
     cp rpiv-web-tools-config.json /home/util/.config/rpiv-web-tools/config.json || fail
   fi
   
-  #if [[ ! -f /usr/local/bin/herdr ]]; then
-  #  curl -fsSL https://herdr.dev/install.sh -o /tmp/herdr-install.sh
-  #  sh /tmp/herdr-install.sh
-  #  install -m 755 "$HOME/.local/bin/herdr" /usr/local/bin/herdr
-  #fi
-  
   if [[ ! -f ~/.bash_aliases || $update == t ]]; then
     echo "
  alias d=podman
@@ -161,6 +154,12 @@ $endif
   chmod -R 1777 /tmp/harness || fail
 
   chown -R util /home/util /repo /work /data || fail
+
+  local command="/bin/bash /home/init" background=t
+  if [[ $debug_container == t ]]; then
+    command="/bin/bash"
+    background=f
+  fi
 
   name=harness \
     volumes="
@@ -186,9 +185,9 @@ $endif
     userns='keep-id' \
     user=util \
     image=harness \
-    background=t \
+    background=$background \
     network=main \
-    command="/bin/bash /home/init" \
+    command=$command \
     docker_run_if_missing || fail
 
   name=sear \
