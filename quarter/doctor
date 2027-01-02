@@ -130,8 +130,16 @@ $endif
 
   cp $simple_path/c2 /home/util/bin/c2 || fail
 
-  chown -R util /home/util /repo /work /data || fail
+  if [[ ! -d /home/util/searxng || $update == t ]]; then
+    mkdir -p /home/util/searxng || fail
+    cp searxng-settings.yml /home/util/searxng/settings.yml || fail
+  fi
 
+  if [[ ! -f /home/util/.config/rpiv-web-tools/config.json || $update == t ]]; then
+    mkdir -p /home/util/.config/rpiv-web-tools || fail
+    cp rpiv-web-tools-config.json /home/util/.config/rpiv-web-tools/config.json || fail
+  fi
+  
   #if [[ ! -f /usr/local/bin/herdr ]]; then
   #  curl -fsSL https://herdr.dev/install.sh -o /tmp/herdr-install.sh
   #  sh /tmp/herdr-install.sh
@@ -151,6 +159,8 @@ $endif
   mkdir -p /tmp/harness || fail
   chown -R util /tmp/harness || fail
   chmod -R 1777 /tmp/harness || fail
+
+  chown -R util /home/util /repo /work /data || fail
 
   name=harness \
     volumes="
@@ -181,16 +191,6 @@ $endif
     command="/bin/bash /home/init" \
     docker_run_if_missing || fail
 
-  if [[ ! -d /home/util/searxng || $update == t ]]; then
-    mkdir -p /home/util/searxng || fail
-    cp searxng-settings.yml /home/util/searxng/settings.yml || fail
-  fi
-
-  if [[ ! -f /home/util/.config/rpiv-web-tools/config.json || $update == t ]]; then
-    mkdir -p /home/util/.config/rpiv-web-tools || fail
-    cp rpiv-web-tools-config.json /home/util/.config/rpiv-web-tools/config.json || fail
-  fi
-  
   name=sear \
     volumes="/home/util/searxng:/etc/searxng"
     envs='
