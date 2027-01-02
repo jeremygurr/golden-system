@@ -127,10 +127,12 @@ begin_function
       127.0.0.1:8888:8504
       127.0.0.1:4387:4387
       ' \
-    envs='
+    envs="
       HERDR_SOCKET_PATH=/work/herdr.sock
       PROMPT_NAME=quarter
-      ' \
+      update=$update
+      clean=$clean
+      " \
     device=/dev/fuse \
     security_opts='label=disable' \
     userns='keep-id' \
