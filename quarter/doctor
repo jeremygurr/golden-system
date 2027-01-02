@@ -131,11 +131,11 @@ $endif
 
   chown -R util /home/util /repo /work /data || fail
 
-  if [[ ! -f /usr/local/bin/herdr ]]; then
-    curl -fsSL https://herdr.dev/install.sh -o /tmp/herdr-install.sh
-    sh /tmp/herdr-install.sh
-    install -m 755 "$HOME/.local/bin/herdr" /usr/local/bin/herdr
-  fi
+  #if [[ ! -f /usr/local/bin/herdr ]]; then
+  #  curl -fsSL https://herdr.dev/install.sh -o /tmp/herdr-install.sh
+  #  sh /tmp/herdr-install.sh
+  #  install -m 755 "$HOME/.local/bin/herdr" /usr/local/bin/herdr
+  #fi
   
   if [[ ! -f ~/.bash_aliases || $update == t ]]; then
     echo "
