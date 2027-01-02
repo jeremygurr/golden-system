@@ -2,6 +2,50 @@
 
 source /home/bin/c2
 
+start_pi_web() {
+  begin_function
+
+    export PI_WEB_DATA_DIR="${PI_WEB_DATA_DIR:-/data/pi-web}"
+    export PI_WEB_SESSIOND_SOCKET="${PI_WEB_SESSIOND_SOCKET:-/tmp/sessiond.sock}"
+    export PI_WEB_HOST="${PI_WEB_HOST:-0.0.0.0}"
+    export PI_WEB_PORT="${PI_WEB_PORT:-8504}"
+
+    mkdir -p "$PI_WEB_DATA_DIR" || return 1
+
+    # Clean up stale socket on restart
+    rm -f "$PI_WEB_SESSIOND_SOCKET" 2>/dev/null
+
+    # Start session daemon in background
+    pi-web-sessiond &
+    SESSIOND_PID=$!
+
+    # Wait until the socket appears (up to ~30s)
+    i=0
+    while [ ! -S "$PI_WEB_SESSIOND_SOCKET" ] && [ $i -lt 30 ]; do
+      sleep 1
+      i=$((i + 1))
+    done
+
+    if [ ! -S "$PI_WEB_SESSIOND_SOCKET" ]; then
+      echo "session daemon socket never appeared" >&2
+      kill "$SESSIOND_PID" 2>/dev/null || true
+      exit 1
+    fi
+
+    # Start web server in background
+    pi-web-server &
+    WEB_PID=$!
+
+    # Forward signals and wait for either process to exit
+    trap 'kill "$SESSIOND_PID" "$WEB_PID" 2>/dev/null || true; wait' TERM INT
+
+    # Wait for both; exit when either dies
+    wait "$SESSIOND_PID" "$WEB_PID"
+
+  end_function
+  handle_return
+}
+
 main() {
   local update=${update:-f} clean=${clean:-f} HOME=${HOME:-/home}
 
@@ -62,44 +106,8 @@ PermitRootLogin no
     #/bin/bash -lc $COMMAND
     $COMMAND
   else
-    export PI_WEB_DATA_DIR="${PI_WEB_DATA_DIR:-/data/pi-web}"
-    export PI_WEB_SESSIOND_SOCKET="${PI_WEB_SESSIOND_SOCKET:-/tmp/sessiond.sock}"
-    export PI_WEB_HOST="${PI_WEB_HOST:-0.0.0.0}"
-    export PI_WEB_PORT="${PI_WEB_PORT:-8504}"
-
-    mkdir -p "$PI_WEB_DATA_DIR" || return 1
-
-    # Clean up stale socket on restart
-    rm -f "$PI_WEB_SESSIOND_SOCKET" 2>/dev/null
-
-    # Start session daemon in background
-    pi-web-sessiond &
-    SESSIOND_PID=$!
-
-    # Wait until the socket appears (up to ~30s)
-    i=0
-    while [ ! -S "$PI_WEB_SESSIOND_SOCKET" ] && [ $i -lt 30 ]; do
-      sleep 1
-      i=$((i + 1))
-    done
-
-    if [ ! -S "$PI_WEB_SESSIOND_SOCKET" ]; then
-      echo "session daemon socket never appeared" >&2
-      kill "$SESSIOND_PID" 2>/dev/null || true
-      exit 1
-    fi
-
-    # Start web server in background
-    pi-web-server &
-    WEB_PID=$!
-
     /usr/sbin/sshd -f ~/.ssh/sshd_config || return 1
-
-    # Forward signals and wait for either process to exit
-    trap 'kill "$SESSIOND_PID" "$WEB_PID" 2>/dev/null || true; wait' TERM INT
-
-    # Wait for both; exit when either dies
-    wait "$SESSIOND_PID" "$WEB_PID"
+    start_pi_web || fail
   fi
 
 }
