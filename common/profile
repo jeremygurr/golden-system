@@ -76,3 +76,5 @@ sear_restart() {
   sear_start
 }
 
+export PATH=/home/.local/bin/:$PATH
+
