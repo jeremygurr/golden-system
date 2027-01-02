@@ -67,6 +67,10 @@ begin_function
     cp init /home/util/ || fail
   fi
 
+  if [[ ! -f /home/util/.ssh/authorized_keys || $update == t ]]; then
+    cat $ssh_pubkey_path/* >/home/util/.ssh/authorized_keys || fail
+  fi
+
   echo '
 set input-meta on
 set output-meta on

@@ -37,8 +37,8 @@ main() {
   npx_skills_add_if_missing || return 1
 
   if [[ $update == t ]]; then
-    pi update -y
-    pi update -y --extensions
+    pi update --approve
+    pi update --approve --extensions
   fi
 
   if [[ ! -f /home/.git-credentials && "$GITHUB_TOKEN" && "$GITHUB_USER" ]]; then
