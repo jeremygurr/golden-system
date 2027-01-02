@@ -90,16 +90,16 @@ main() {
     echo "https://$GITHUB_USER:$GITHUB_TOKEN" >$HOME/.git-credentials || return 1
   fi
 
-  if [[ ! -f ~/.ssh/ssh_host_ed25519_key || $update == t ]]; then
-    rm ~/.ssh/ssh_host_ed25519_key 2>/dev/null
-    ssh-keygen -t ed25519 -f ~/.ssh/ssh_host_ed25519_key -N "" || return 1
+  if [[ ! -f $HOME/.ssh/ssh_host_ed25519_key || $update == t ]]; then
+    rm $HOME/.ssh/ssh_host_ed25519_key 2>/dev/null
+    ssh-keygen -t ed25519 -f $HOME/.ssh/ssh_host_ed25519_key -N "" || return 1
     echo "Port 2222
 HostKey /home/.ssh/ssh_host_ed25519_key
 PidFile /home/.ssh/sshd.pid
 AuthorizedKeysFile /home/.ssh/authorized_keys
 PasswordAuthentication no
 PermitRootLogin no
-" >~/.ssh/sshd_config
+" >$HOME/.ssh/sshd_config
   fi
 
   if [[ "${COMMAND:-}" ]]; then
