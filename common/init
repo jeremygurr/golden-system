@@ -50,7 +50,7 @@ main() {
     rm ~/.ssh/ssh_host_ed25519_key 2>/dev/null
     ssh-keygen -t ed25519 -f ~/.ssh/ssh_host_ed25519_key -N "" || return 1
     echo "Port 22
-HostKey /home/.ssh/hostkeys/ssh_host_ed25519_key
+HostKey /home/.ssh/ssh_host_ed25519_key
 PidFile /home/.ssh/sshd.pid
 AuthorizedKeysFile /home/.ssh/authorized_keys
 PasswordAuthentication no
