@@ -43,12 +43,12 @@ main() {
     echo "https://$GITHUB_USER:$GITHUB_TOKEN" >$HOME/.git-credentials || return 1
   fi
 
-  if [[ ! -f ~/.ssh/ssh_host_ed25519_key ]]; then
+  if [[ ! -f ~/.ssh/ssh_host_ed25519_key || $update == t ]]; then
     ssh-keygen -t ed25519 -f ~/.ssh/ssh_host_ed25519_key -N "" || return 1
     echo "Port 22
-HostKey /home/USER/.ssh/hostkeys/ssh_host_ed25519_key
-PidFile /home/USER/.ssh/sshd.pid
-AuthorizedKeysFile .ssh/authorized_keys
+HostKey /home/.ssh/hostkeys/ssh_host_ed25519_key
+PidFile /home/.ssh/sshd.pid
+AuthorizedKeysFile /home/.ssh/authorized_keys
 PasswordAuthentication no
 PermitRootLogin no
 " >~/.ssh/sshd_config
