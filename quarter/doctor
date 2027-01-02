@@ -68,6 +68,7 @@ begin_function
   fi
 
   if [[ ! -f /home/util/.ssh/authorized_keys || $update == t ]]; then
+    mkdir -p /home/util/.ssh || fail
     cat $ssh_pubkey_path/* >/home/util/.ssh/authorized_keys || fail
   fi
 
