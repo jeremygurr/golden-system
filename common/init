@@ -7,6 +7,9 @@ main() {
 
   set -u
 
+  echo "update=$update"
+  echo "clean=$clean"
+
   if [[ ! -f $HOME/.ssh/id_rsa ]]; then
     if [[ ! -d $HOME/.ssh ]]; then
       mkdir $HOME/.ssh
