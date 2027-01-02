@@ -43,7 +43,7 @@ begin_function
   user=jmgurr  user_create_if_missing || fail
   user=divcity user_create_if_missing || fail
 
-  mkdir -p /repo /work /data /home/util/bin || fail
+  mkdir -p /repo /work /home/util/bin || fail
 
   packages='podman fuse-overlayfs' install_if_missing || fail
   export DOCKER=podman
@@ -153,7 +153,7 @@ $endif
   chown -R util /tmp/harness || fail
   chmod -R 1777 /tmp/harness || fail
 
-  chown -R util /home/util /repo /work /data || fail
+  chown -R util /home/util /repo /work || fail
 
   local command="/bin/bash /home/init" background=t
   if [[ $debug_container == t ]]; then

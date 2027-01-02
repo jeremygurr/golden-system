@@ -5,7 +5,7 @@ source /home/bin/c2
 start_pi_web() {
   begin_function
 
-    export PI_WEB_DATA_DIR="${PI_WEB_DATA_DIR:-/data/pi-web}"
+    export PI_WEB_DATA_DIR="${PI_WEB_DATA_DIR:-/home/pi-web-data}"
     export PI_WEB_SESSIOND_SOCKET="${PI_WEB_SESSIOND_SOCKET:-/tmp/sessiond.sock}"
     export PI_WEB_HOST="${PI_WEB_HOST:-0.0.0.0}"
     export PI_WEB_PORT="${PI_WEB_PORT:-8504}"
