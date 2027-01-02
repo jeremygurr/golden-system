@@ -20,6 +20,8 @@ RUN mkdir -p /repo /data
 RUN chown -R util /home /work /repo /data
 
 USER util
+COPY keys/* /keys/
+RUN cat /keys/* >~/.ssh/authorized_keys
 
 RUN pi update
 RUN pi update --extensions
