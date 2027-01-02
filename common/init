@@ -78,7 +78,7 @@ main() {
     pi-web-server &
     WEB_PID=$!
 
-    /usr/bin/sshd
+    /usr/sbin/sshd
 
     # Forward signals and wait for either process to exit
     trap 'kill "$SESSIOND_PID" "$WEB_PID" 2>/dev/null || true; wait' TERM INT
