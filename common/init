@@ -43,6 +43,17 @@ main() {
     echo "https://$GITHUB_USER:$GITHUB_TOKEN" >$HOME/.git-credentials || return 1
   fi
 
+  if [[ ! -f ~/.ssh/ssh_host_ed25519_key ]]; then
+    ssh-keygen -t ed25519 -f ~/.ssh/ssh_host_ed25519_key -N "" || return 1
+    echo "Port 22
+HostKey /home/USER/.ssh/hostkeys/ssh_host_ed25519_key
+PidFile /home/USER/.ssh/sshd.pid
+AuthorizedKeysFile .ssh/authorized_keys
+PasswordAuthentication no
+PermitRootLogin no
+" >~/.ssh/sshd_config
+  fi
+
   if [[ "${COMMAND:-}" ]]; then
     #/bin/bash -lc $COMMAND
     $COMMAND
@@ -78,7 +89,7 @@ main() {
     pi-web-server &
     WEB_PID=$!
 
-    /usr/sbin/sshd
+    /usr/sbin/sshd -f ~/.ssh/sshd_config || return 1
 
     # Forward signals and wait for either process to exit
     trap 'kill "$SESSIOND_PID" "$WEB_PID" 2>/dev/null || true; wait' TERM INT
